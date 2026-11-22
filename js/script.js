@@ -286,7 +286,6 @@
 
   function homepage() {
     const fr = language === 'fr';
-
     const locations = [
       {
         href: 'bepanda.html',
@@ -294,33 +293,25 @@
         area: 'Bépanda · Clinique Etienno',
         meta: fr ? '2 studios meublés' : '2 Furnished Studios',
         title: 'Bépanda',
-        description: fr
-          ? 'Deux studios haut de gamme entièrement meublés.'
-          : 'Two premium fully furnished studios.',
+        description: fr ? 'Deux studios haut de gamme entièrement meublés.' : 'Two premium fully furnished studios.',
         icon: 'bed'
       },
-
       {
         href: 'bonamoussadi.html',
         image: 'images/bonamoussadi/bona-salon.jpeg',
         area: 'Bonamoussadi · Santa Barbara',
         meta: fr ? '14 studios · 3 appartements' : '14 Studios · 3 Apartments',
         title: 'Bonamoussadi',
-        description: fr
-          ? 'Des studios ultramodernes et des appartements luxueux.'
-          : 'Ultra-modern studios and luxury apartments.',
+        description: fr ? 'Des studios modernes et des appartements spacieux.' : 'Modern studios and spacious apartments.',
         icon: 'building'
       },
-
       {
         href: 'logbessou.html',
         image: 'images/logbessou/living-room-main.jpg.jpeg',
         area: 'Logbessou',
-        meta: fr ? 'Espaces meublés · 9 photos' : 'Furnished Spaces · 9 Photos',
+        meta: fr ? 'Studios et appartements meublés' : 'Furnished Studios & Apartments',
         title: 'Logbessou',
-        description: fr
-          ? 'Découvrez nos espaces meublés à Logbessou.'
-          : 'Explore our furnished spaces in Logbessou.',
+        description: fr ? 'Des espaces confortables pour vos courts et longs séjours.' : 'Comfortable spaces for short and extended stays.',
         icon: 'bed'
       }
     ];
@@ -328,91 +319,87 @@
     return `
       <header class="home-header">
         <div class="container header-inner">
-
-          <a class="brand" href="index.html">NEHTAN</a>
-
+          <a class="brand" href="index.html" aria-label="Douala Best Dreams home">
+            DOUALA <span>BEST DREAMS</span>
+          </a>
           <nav class="desktop-nav home-nav" aria-label="Main navigation">
             <a href="bepanda.html">Bépanda</a>
             <a href="bonamoussadi.html">Bonamoussadi</a>
             <a href="logbessou.html">Logbessou</a>
           </nav>
-
           <div class="header-actions">
             ${preferencesMarkup()}
-            <button class="menu-toggle" type="button" data-menu aria-label="Open navigation menu" aria-controls="home-mobile-nav" aria-expanded="false">
-              ${icon('menu')}
-            </button>
+            <a class="gradient-button book-now" href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">${fr ? 'Réserver' : 'Book now'} ${icon('message', 'small')}</a>
+            <button class="menu-toggle" type="button" data-menu aria-label="Open navigation menu" aria-controls="home-mobile-nav" aria-expanded="false">${icon('menu')}</button>
           </div>
         </div>
         <nav class="mobile-nav" id="home-mobile-nav" data-mobile-nav aria-label="Mobile navigation">
           <a href="bepanda.html">Bépanda</a>
           <a href="bonamoussadi.html">Bonamoussadi</a>
           <a href="logbessou.html">Logbessou</a>
+          <a href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">${fr ? 'Réserver sur WhatsApp' : 'Book on WhatsApp'}</a>
         </nav>
       </header>
 
-      <main class="container home-main">
-
-        <section class="home-intro">
-          <span class="eyebrow">Douala · Cameroon</span>
-
-          <h1>
-            ${fr ? 'Bienvenue chez' : 'Welcome to'}
-            <span class="gradient-text">NEHTAN</span>
-          </h1>
-
-          <p>
-            ${fr
-              ? 'Trois établissements à Douala. Choisissez celui qui correspond à votre séjour.'
-              : 'Three guest house locations in Douala. Choose the location that suits your stay.'}
-          </p>
-        </section>
-
-        <section class="location-grid">
-
-          ${locations.map(location => `
-            <article class="location-card">
-
-              <div class="location-image">
-
-                <img
-                  src="${location.image}"
-                  alt="${location.title}"
-                  loading="lazy"
-                >
-
-                <span class="location-chip">
-                  ${icon('pin', 'small')}
-                  ${location.area}
-                </span>
-
-              </div>
-
-              <div class="location-content">
-
-                <div class="location-meta">
-                  ${icon(location.icon, 'small primary')}
-                  ${location.meta}
-                </div>
-
-                <h2>${location.title}</h2>
-
-                <p>${location.description}</p>
-
-                <a class="gradient-button" href="${location.href}">
-                  ${fr ? 'Découvrir' : 'Explore Location'}
-                  ${icon('arrow', 'small')}
-                </a>
-
-              </div>
-
+      <main class="home-main home-main-redesign">
+        <section class="home-hero container">
+          <div class="home-hero-image" role="img" aria-label="Comfortable furnished accommodation in Douala">
+            <div class="home-hero-shade"></div>
+            <div class="home-hero-copy">
+              <span class="eyebrow">${fr ? 'Douala · Cameroun' : 'Douala · Cameroon'}</span>
+              <h1>${fr ? 'Votre séjour,' : 'Feel at home'}<span>${fr ? 'en mieux.' : 'in Douala.'}</span></h1>
+              <p>${fr
+                ? 'Découvrez des studios meublés et des appartements confortables dans trois quartiers pratiques de Douala.'
+                : 'Discover furnished studios and comfortable apartments across three convenient neighbourhoods in Douala.'}</p>
+              <a class="gradient-button" href="#collections">${fr ? 'Découvrir nos logements' : 'Explore our stays'} ${icon('arrow', 'small')}</a>
+            </div>
+          </div>
+          <div class="home-highlight-grid">
+            <article class="home-highlight">
+              <span class="home-highlight-icon">${icon('bed')}</span>
+              <div><h2>${fr ? 'Studios meublés' : 'Furnished Studios'}</h2><p>${fr ? 'Pratiques et confortables' : 'Practical and comfortable'}</p><a href="bepanda.html">${fr ? 'Découvrir' : 'Explore'} ${icon('arrow','small')}</a></div>
             </article>
-          `).join('')}
-
+            <article class="home-highlight">
+              <span class="home-highlight-icon">${icon('building')}</span>
+              <div><h2>${fr ? 'Appartements' : 'Apartments'}</h2><p>${fr ? 'De l’espace pour vivre' : 'Room to settle in'}</p><a href="bonamoussadi.html">${fr ? 'Découvrir' : 'Explore'} ${icon('arrow','small')}</a></div>
+            </article>
+            <article class="home-highlight">
+              <span class="home-highlight-icon">${icon('sun')}</span>
+              <div><h2>${fr ? 'Séjours flexibles' : 'Flexible Stays'}</h2><p>${fr ? 'Courte ou longue durée' : 'Short or extended stays'}</p><a href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">${fr ? 'Nous contacter' : 'Contact us'} ${icon('arrow','small')}</a></div>
+            </article>
+          </div>
         </section>
 
+        <section class="container home-featured" id="collections">
+          <div class="home-section-heading">
+            <div><span class="eyebrow">${fr ? 'Trouvez votre espace' : 'Find your space'}</span><h2>${fr ? 'Nos logements' : 'Featured Stays'}</h2></div>
+            <p>${fr ? 'Explorez nos espaces meublés et choisissez l’emplacement qui convient à votre séjour.' : 'Explore our furnished spaces and choose the location that suits your stay.'}</p>
+          </div>
+          <div class="location-grid home-collection-grid">
+            ${locations.map((location, index) => `
+              <article class="location-card">
+                <a class="location-image" href="${location.href}" aria-label="${fr ? 'Voir ' : 'View '}${location.title}">
+                  <img src="${location.image}" alt="${location.title} furnished accommodation" loading="lazy">
+                  <span class="location-chip">${icon('pin','small')} ${location.area}</span>
+                  <span class="home-card-number">0${index + 1}</span>
+                </a>
+                <div class="location-content">
+                  <div class="location-meta">${icon(location.icon, 'small primary')} ${location.meta}</div>
+                  <h2>${location.title}</h2>
+                  <p>${location.description}</p>
+                  <a class="home-card-link" href="${location.href}">${fr ? 'Voir les détails' : 'Explore details'} ${icon('arrow','small')}</a>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+        <section class="home-contact-strip">
+          <div class="container home-contact-inner">
+            <div><span class="eyebrow">${fr ? 'Un séjour sans complication' : 'A stay made simple'}</span><h2>${fr ? 'Besoin d’aide pour choisir ?' : 'Need help choosing your stay?'}</h2><p>${fr ? 'Écrivez-nous pour connaître les disponibilités et organiser votre réservation.' : 'Message us for availability and help arranging your booking.'}</p></div>
+            <a class="gradient-button" href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">${fr ? 'Discuter sur WhatsApp' : 'Chat on WhatsApp'} ${icon('message','small')}</a>
+          </div>
+        </section>
       </main>
-
       ${footer()}`;
   }
 
