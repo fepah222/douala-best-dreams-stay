@@ -55,7 +55,7 @@
   }
 
   let language = localStorage.getItem('nehtan-language') || 'en';
-  let theme = localStorage.getItem('nehtan-theme') || 'dark';
+  let theme = localStorage.getItem('nehtan-theme') || 'light';
 
   if (!['en', 'fr'].includes(language)) language = 'en';
   if (!['dark', 'light'].includes(theme)) theme = 'dark';
@@ -323,9 +323,11 @@
             DOUALA <span>BEST DREAMS</span>
           </a>
           <nav class="desktop-nav home-nav" aria-label="Main navigation">
-            <a href="bepanda.html">Bépanda</a>
-            <a href="bonamoussadi.html">Bonamoussadi</a>
-            <a href="logbessou.html">Logbessou</a>
+            <a href="#collections">\${fr ? 'Explorer' : 'Explore'}</a>
+            <a href="#about">\${fr ? 'À propos' : 'About'}</a>
+            <a href="#home-gallery">\${fr ? 'Galerie' : 'Gallery'}</a>
+            <a href="#home-amenities">\${fr ? 'Équipements' : 'Amenities'}</a>
+            <a href="#contact">Contact</a>
           </nav>
           <div class="header-actions">
             ${preferencesMarkup()}
@@ -334,10 +336,12 @@
           </div>
         </div>
         <nav class="mobile-nav" id="home-mobile-nav" data-mobile-nav aria-label="Mobile navigation">
-          <a href="bepanda.html">Bépanda</a>
-          <a href="bonamoussadi.html">Bonamoussadi</a>
-          <a href="logbessou.html">Logbessou</a>
-          <a href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">${fr ? 'Réserver sur WhatsApp' : 'Book on WhatsApp'}</a>
+          <a href="#collections">\${fr ? 'Explorer les logements' : 'Explore stays'}</a>
+          <a href="#about">\${fr ? 'À propos' : 'About'}</a>
+          <a href="#home-gallery">\${fr ? 'Galerie' : 'Gallery'}</a>
+          <a href="#home-amenities">\${fr ? 'Équipements' : 'Amenities'}</a>
+          <a href="#contact">Contact</a>
+          <a href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">\${fr ? 'Réserver sur WhatsApp' : 'Book on WhatsApp'}</a>
         </nav>
       </header>
 
@@ -393,14 +397,78 @@
             `).join('')}
           </div>
         </section>
-        <section class="home-contact-strip">
+
+        <section class="home-about-strip" id="about">
+          <div class="container home-about-inner">
+            <div class="home-about-copy">
+              <span class="eyebrow">\${fr ? 'L’art de se sentir chez soi' : 'The art of feeling at home'}</span>
+              <h2>\${fr ? 'Un séjour pensé autour de vous.' : 'A stay shaped around you.'}</h2>
+              <p>\${fr ? 'Douala Best Dreams vous propose des espaces meublés dans trois quartiers de Douala, avec le confort et la flexibilité nécessaires pour profiter pleinement de votre séjour.' : 'Douala Best Dreams brings together furnished stays across three Douala neighbourhoods, with the comfort and flexibility to make your time in the city feel easy.'}</p>
+            </div>
+            <div class="home-about-note">
+              <span>\${fr ? 'Trois quartiers' : 'Three neighbourhoods'}</span>
+              <strong>Bépanda · Bonamoussadi · Logbessou</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-gallery-section" id="home-gallery">
+          <div class="container">
+            <div class="home-section-heading">
+              <div><span class="eyebrow">\${fr ? 'Un aperçu de nos espaces' : 'A glimpse inside'}</span><h2>\${fr ? 'Galerie' : 'The Gallery'}</h2></div>
+              <p>\${fr ? 'Découvrez quelques espaces de nos établissements.' : 'Take a closer look at selected spaces across our properties.'}</p>
+            </div>
+            <div class="home-gallery-grid">
+              \${[
+                ...properties.bepanda.images.slice(0, 2),
+                ...properties.bonamoussadi.images.slice(0, 2),
+                ...properties.logbessou.images.slice(0, 2)
+              ].map((image, index) => \`
+                <figure class="home-gallery-item home-gallery-item-\${index + 1}">
+                  <img src="\${image[0]}" alt="\${fr ? image[2] : image[1]}" loading="lazy">
+                  <figcaption>\${fr ? image[2] : image[1]}</figcaption>
+                </figure>
+              \`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="home-amenities-section" id="home-amenities">
+          <div class="container">
+            <div class="home-section-heading">
+              <div><span class="eyebrow">\${fr ? 'Les essentiels du séjour' : 'Thoughtful essentials'}</span><h2>\${fr ? 'Confort au quotidien' : 'Comforts that matter'}</h2></div>
+              <p>\${fr ? 'Les équipements varient selon l’établissement. Consultez chaque logement pour les détails.' : 'Amenities vary by property. Explore each location for its specific facilities.'}</p>
+            </div>
+            <div class="home-amenity-grid">
+              \${[
+                ['wifi', 'Wi-Fi'],
+                ['shield', fr ? 'Sécurité' : 'Security'],
+                ['snow', fr ? 'Climatisation' : 'Air conditioning'],
+                ['tv', fr ? 'Divertissement' : 'Entertainment'],
+                ['zap', fr ? 'Électricité de secours' : 'Backup power'],
+                ['building', fr ? 'Espaces meublés' : 'Furnished spaces']
+              ].map(([name, label]) => \`
+                <article class="home-amenity-card"><span>\${icon(name)}</span><h3>\${label}</h3></article>
+              \`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="home-contact-strip" id="contact">
           <div class="container home-contact-inner">
             <div><span class="eyebrow">${fr ? 'Un séjour sans complication' : 'A stay made simple'}</span><h2>${fr ? 'Besoin d’aide pour choisir ?' : 'Need help choosing your stay?'}</h2><p>${fr ? 'Écrivez-nous pour connaître les disponibilités et organiser votre réservation.' : 'Message us for availability and help arranging your booking.'}</p></div>
             <a class="gradient-button" href="https://wa.me/237675535727" target="_blank" rel="noopener noreferrer">${fr ? 'Discuter sur WhatsApp' : 'Chat on WhatsApp'} ${icon('message','small')}</a>
           </div>
         </section>
       </main>
-      ${footer()}`;
+      <nav class="home-bottom-nav" aria-label="Quick navigation">
+        <a href="#collections"><span>\${icon('pin')}</span><small>\${fr ? 'Explorer' : 'Explore'}</small></a>
+        <a href="#about"><span>\${icon('building')}</span><small>\${fr ? 'À propos' : 'About'}</small></a>
+        <a href="#home-gallery"><span>\${icon('sun')}</span><small>\${fr ? 'Galerie' : 'Gallery'}</small></a>
+        <a href="#home-amenities"><span>\${icon('shield')}</span><small>\${fr ? 'Confort' : 'Amenities'}</small></a>
+        <a href="#contact"><span>\${icon('message')}</span><small>Contact</small></a>
+      </nav>
+      \${footer()}\`;
   }
 
   // ==========================================
